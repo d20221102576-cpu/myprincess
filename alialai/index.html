@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* BACKGROUND VIDEO */
+#bgVideo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6) blur(2px);
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.25);
+  z-index: -1;
+}
+
+/* CENTER CARD */
+.background {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255,240,244,0.92);
+  backdrop-filter: blur(6px);
+  padding: clamp(20px, 4vw, 50px);
+  width: clamp(280px, 45vw, 520px);
+  max-width: 90%;
+  text-align: center;
+  border-radius: 25px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+.heart {
+  font-size: 42px;
+  margin-bottom: 10px;
+  animation: heartbeat 1.2s infinite;
+}
+
+h1 { color: #ff4b7d; margin: 5px 0; }
+.subtitle { color: #444; font-size: 14px; }
+
+.message-box {
+  background: #ffdbe5;
+  padding: 15px;
+  border-radius: 15px;
+  margin: 15px 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+/* BUTTON */
+button {
+  background: linear-gradient(to right,#ff4b7d,#ff6fa0);
+  border: none;
+  padding: 12px 28px;
+  color: white;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  position: fixed;
+  z-index: 999;
+}
+
+#yesBtn { bottom: 50px; left: 50%; transform: translateX(-110%); }
+#noBtn  { bottom: 50px; left: 50%; transform: translateX(10%); }
+
+/* COUNTDOWN */
+#countdown {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  font-size: clamp(60px, 12vw, 140px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+/* OVERLAY VIDEO */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+#overlay video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND VIDEO -->
+<video autoplay muted loop playsinline id="bgVideo">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="video-overlay"></div>
+
+<div class="background">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Hai Sayang !</h1>
+    <p class="subtitle">i'm truly sorry for hurting you sayang :((</p>
+    <div class="message-box">
+      <p>💌 i'm really sorry, can you forgive me my princess?🥺</p>
+      <p>💌 i feel really bad about what happened ☹️❤️</p>
+      <p>💌 you're too important for me to lose ❤️</p>
+    </div>
+    <p>my love, will you forgive me 😘🥺</p>
+  </div>
+</div>
+
+<!-- AUDIO innonce (sound sahaja) -->
+<video id="innonceAudio" preload="auto" style="display:none">
+  <source src="innonce.mp4" type="video/mp4">
+</video>
+
+<audio id="heartbeat" preload="auto">
+  <source src="heartbeat.mp3" type="audio/mpeg">
+</audio>
+
+<div id="countdown">1</div>
+
+<!-- VIDEO LOVE YANG MUNCUL MASA OVERLAY -->
+<div id="overlay" onclick="goNext()">
+  <video id="loveVideo" autoplay playsinline>
+    <source src="loveVideo.mp4" type="video/mp4">
+  </video>
+</div>
+
+<button id="yesBtn" onclick="startSequence()">YES ❤️</button>
+<button id="noBtn" onclick="moveNo()">NO 😢</button>
+
+<script>
+
+/* unlock audio for mobile */
+document.body.addEventListener("click",()=>{
+  const audio=document.getElementById("innonceAudio");
+  audio.play().then(()=>{
+    audio.pause();
+    audio.currentTime=0;
+  }).catch(()=>{});
+});
+
+/* START */
+function startSequence(){
+  const countdown = document.getElementById("countdown");
+  countdown.style.display="flex";
+  showNumber("1");
+  setTimeout(()=>{ showNumber("2"); },1000);
+  setTimeout(()=>{ showNumber("3"); },2000);
+  setTimeout(()=>{
+    countdown.style.display="none";
+    startOverlay();
+  },3000);
+}
+
+function showNumber(num){
+  const countdown = document.getElementById("countdown");
+  const heartbeat = document.getElementById("heartbeat");
+  countdown.innerHTML=num;
+  heartbeat.currentTime=0;
+  heartbeat.play().catch(()=>{});
+}
+
+/* START OVERLAY */
+function startOverlay(){
+
+  const overlay=document.getElementById("overlay");
+  const loveVideo=document.getElementById("loveVideo");
+  const audio=document.getElementById("innonceAudio");
+
+  overlay.style.display="flex";
+
+  loveVideo.currentTime=0;
+  loveVideo.play();
+
+  audio.currentTime=0;
+  audio.volume=1;
+  audio.play();
+
+  setTimeout(()=>{
+    goNext();
+  },20000);
+}
+
+function goNext(){
+  window.open("next.html","_blank");
+}
+
+function moveNo(){
+  const noBtn=document.getElementById("noBtn");
+  noBtn.style.transform="none";
+  let randomX=Math.random()*(window.innerWidth-120);
+  let randomY=Math.random()*(window.innerHeight-80);
+  noBtn.style.left=randomX+"px";
+  noBtn.style.top=randomY+"px";
+}
+
+</script>
+</body>
+</html>
